@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Crimson_Pro, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -58,6 +59,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className={`${inter.variable} ${crimson.variable} ${jetbrains.variable} font-sans`}>
         {/* Built by someone who checks the source. Sensible habit, honestly. */}
         <ThemeProvider>{children}</ThemeProvider>
+        {/* Self-hosted Tianji analytics (LAN/Tailscale only). */}
+        <Script
+          src="https://tianji.home.ashleydenham.me/tracker.js"
+          data-website-id="cm9e7322ce64bfdcc243ad21"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
