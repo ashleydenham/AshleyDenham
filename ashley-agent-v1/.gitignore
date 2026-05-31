@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.env.*
+secrets/
+*.key
+*.pem
+*token*
+*secret*
+*credential*
+
+# Databases / state (pull redacted snapshots instead)
+*.db
+*.sqlite
+*.sqlite3
+state.db
+kanban.db
+
+# Tone model artifacts (parked; backed up off-repo — D4)
+tone-merged/
+tone-lora/
+*.safetensors
+*.gguf
+
+# OS / editor noise
+.DS_Store
+*.swp
