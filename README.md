@@ -1,6 +1,10 @@
 # Hi, I'm Ashley 👋
 
-I live in Adelaide, South Australia, and I build things with AI at home: local language models, smart-home automations, and the home lab that runs them. I'm learning computer science by doing, and most of my projects start with "can I get this working on my own network?"
+I live in Adelaide, South Australia, and I build things with AI at home: local language models, smart-home automations, and the home lab that runs them.
+
+## About me
+
+I started coding at 12, building and running RuneScape private servers. In 2010 I won the SACE award for Information Technology. After school I took a different road, first into law and then into nursing, but I never stopped coding on the side. Now I'm doing it full time, and most of my projects start with "can I get this working on my own network?"
 
 🌐 **[ashleydenham.dev](https://ashleydenham.dev)**
 
