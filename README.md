@@ -1,105 +1,62 @@
-# AshleyDenham.me
+# Ashley Denham
 
-Personal portfolio for **Ashley Denham**: an Adelaide-based Mechatronics Engineering (Honours) student building AI agents, embedded systems, robotics projects, and trading infrastructure.
+**Self-taught developer · AI, automation and self-hosting · Adelaide, South Australia**
 
-## What Changed
+I build practical AI tools and the infrastructure they run on: local LLMs, MCP integrations, home automation and a self-hosted home lab. My rule of thumb is that if something can run on my own hardware, on my own network, it should.
 
-The site was rebuilt from a single-file static page into a small Next.js app. The previous version had useful local assets, semantic sections, and good reduced-motion intent, but it had become visually heavy and hard to maintain. The new version is intentionally quieter: typography-led, mostly monochrome, fast, mobile-first, and easier to edit through typed content.
+[ashleydenham.dev](https://ashleydenham.dev) · [LinkedIn](https://www.linkedin.com/in/ashley-denham-35a3662b) · [Hugging Face](https://huggingface.co/AshleyDenham) · [X](https://x.com/ashleydoyle) · [Reddit](https://www.reddit.com/user/ashleydenham)
 
-## Stack
+## Background
 
-- Next.js 14 App Router with TypeScript
-- Tailwind CSS for styling
-- shadcn-style `Button`, `Card`, and `Badge` primitives in `components/ui/`
-- Lucide React icons
-- `next-themes` for system-aware dark/light mode with persistence
-- `next/font` for Inter, Crimson Pro, and JetBrains Mono
-- Static export configured for GitHub Pages via `.github/workflows/jekyll-gh-pages.yml`
+| When | What |
+|---|---|
+| Age 12 | Started programming by building and hosting RuneScape private servers. |
+| 2010 | Built a full turn-based game as my final-year IT project and won the SACE Information Technology award as the top IT student. |
+| Law | Turned down scholarship offers to study a Bachelor of Laws. After working in legal practice, I found it wasn't the right fit. |
+| Nursing | Moved on to a Bachelor of Nursing, writing code on the side the whole way through. |
+| Now | Turning my lifelong passion into my career: developing full time, focused on AI tooling, automation and self-hosted systems. |
 
-## Project Structure
+## Featured work
 
-```text
-app/
-  globals.css       # Design tokens, theme variables, Tailwind layers
-  layout.tsx        # Metadata, fonts, theme provider, favicon/OG placeholders
-  page.tsx          # Single-page composition
-  not-found.tsx     # Custom 404 page
-  robots.ts         # robots.txt route
-  sitemap.ts        # sitemap.xml route
-components/
-  header.tsx        # Sticky nav, theme toggle, mobile menu
-  hero.tsx
-  now.tsx
-  projects.tsx
-  signals.tsx       # Memberships, credential roadmap, language evidence
-  about.tsx
-  contact.tsx
-  footer.tsx
-  scroll-effects.tsx # Subtle section reveal + tab title updates
-  ui/               # shadcn-style Button/Card/Badge
-content/
-  site.ts           # Typed site content and all editable public copy
-public/
-  avatar.jpg        # Existing profile image
-  badges/           # Local badge/icon assets for memberships and credentials
-  og.png            # Placeholder social preview image
-  CNAME             # GitHub Pages custom domain
+### [Hammy](https://github.com/ashleydenham/Hammy): a fine-tuned trading LLM
+A momentum day-trading companion for NASDAQ and NYSE tech stocks that gives direct, structured analysis: entries, stops, targets and risk/reward.
+- Base model: `Qwen/Qwen3.5-35B-A3B` (mixture-of-experts, about 3B active parameters)
+- Method: QLoRA, 4-bit quantised base with bf16 adapters, LoRA rank 32 (alpha 64), 4,096-token context
+
+### [bambu-grok](https://github.com/ashleydenham/bambu-grok): AI-driven 3D printing
+Lets an AI agent drive a Bambu Lab P2S printer and design models.
+- MCP servers for printer control and for Blender (22 tools), wired into both Grok Build and Claude Desktop
+- A Next.js dashboard for managing prints and a model library
+
+### Desk dashboard for a Corsair Xeneon Edge
+A Python server and single-page web app on a 14.5" touchscreen strip.
+- Now playing with time-synced lyrics, plus romaji and English translation under Japanese, Korean and Chinese lines
+- A live stock chart, an Apple Music search that plays on the Apple TV, and smart-home controls through the Home Assistant API
+- A watchdog that restarts the lyrics helper when it stalls
+
+## Home lab
+
+```mermaid
+flowchart LR
+  subgraph net["Network: TP-Link Omada SDN, 2.5 GbE"]
+    nas["TrueNAS SCALE<br/>ZFS RAIDZ1, 3 × 8 TB"]
+    studio["Mac Studio M4 Max, 128 GB<br/>local LLMs (LM Studio)"]
+    srv["Always-on Mac server<br/>Jellyfin · Home Assistant · Scrypted"]
+  end
+  studio -- models and agents --> srv
+  srv -- media and backups --> nas
+  srv -- HomeKit --> home["Apple Home and Apple TV"]
 ```
 
-## Preserved Elements
+- **Storage:** TrueNAS SCALE on ZFS, with snapshots, holds and read-only datasets for irreplaceable backups.
+- **Networking:** Omada SDN controller with managed 2.5 GbE switching, VLANs, wildcard DNS through Cloudflare, and Tailscale for remote access.
+- **Media:** Jellyfin with hardware transcoding (Apple VideoToolbox), containerised services under OrbStack, and Caddy as the reverse proxy.
+- **Smart home:** Home Assistant, plus Scrypted bridging IP cameras into HomeKit Secure Video.
+- **Local AI:** open-weight models served from the Mac Studio, and a personal assistant agent that sends alerts over iMessage.
 
-- Existing `avatar.jpg`, copied to `public/avatar.jpg` for Next.js serving.
-- The local-asset approach: no hotlinked Google image result URLs or tracking scripts.
-- Semantic section structure, visible focus states, reduced-motion handling, and keyboard navigability.
-- The custom 404 idea, rewritten in the requested dry Australian tone.
+## Tech I use
 
-## Changed Elements
-
-- Replaced the heavy glass/marquee layout with a restrained portfolio layout.
-- Reframed the site around Projects, About, Now, and Contact.
-- Added the exact About narrative and May 2026 Now section from the spec.
-- Added six project cards: Slothy, Hammy, PinkPulse, HamTrade, Home Lab, and Custom AI Models.
-- Added professional memberships and a credential roadmap in a restrained Signals section.
-- Added local badge/icon assets for memberships, certifications, and language evidence.
-- Added theme persistence, mobile slide-over navigation, scroll-triggered title updates, Open Graph metadata, robots, and sitemap.
-- Updated the GitHub Pages workflow to build the Next static export from `out/` instead of running Jekyll.
-
-## Editing Content
-
-Edit `content/site.ts` for public-facing copy:
-
-- `site.nav`
-- `site.hero`
-- `site.now`
-- `site.projects`
-- `site.memberships`
-- `site.credentials`
-- `site.about`
-- `site.contact`
-- `site.footer`
-
-The component files should rarely need changes unless the layout itself changes.
-
-## Development
-
-```bash
-npm install
-npm run dev -- -H 127.0.0.1 -p 4173
-npm run typecheck
-npm run lint
-npm run build
-```
-
-## Deployment
-
-The repository currently exports a static Next.js build for GitHub Pages. The footer copy follows the requested wording, but if the site is moved to Vercel later the build config can be simplified by removing `output: 'export'` from `next.config.mjs` and connecting the repo in Vercel.
-
-## Notes
-
-- No analytics, tracking, forms, or third-party runtime scripts are included.
-- `/og.png` is a placeholder. Replace it with a proper 1200x630 Open Graph image when ready.
-- The inline favicon is a temporary monogram. Replace it with a complete favicon set in `public/` when the final mark exists.
-
-## License
-
-© 2026 Ashley Denham. All rights reserved.
+**Languages:** Python, TypeScript, JavaScript, Bash<br/>
+**AI:** Claude and MCP, LM Studio, Hugging Face, QLoRA fine-tuning<br/>
+**Infrastructure:** Docker, TrueNAS and ZFS, Caddy, Tailscale, Cloudflare Workers, Omada<br/>
+**Home automation:** Home Assistant, Scrypted, HomeKit
