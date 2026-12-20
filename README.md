@@ -11,9 +11,10 @@ I build practical AI tools and the infrastructure they run on: local LLMs, MCP i
 | When | What |
 |---|---|
 | Age 12 | Started programming by building and hosting RuneScape private servers. |
-| 2010 | Won the SACE award for Information Technology. |
-| Law, then nursing | Studied and worked outside tech, and kept writing code on the side throughout. |
-| Now | Developing full time, focused on AI tooling, automation and self-hosted systems. |
+| 2010 | Built a full turn-based game as my final-year IT project and won the SACE Information Technology award as the top IT student. |
+| Law | Turned down scholarship offers to study a Bachelor of Laws. After working in legal practice, I found it wasn't the right fit. |
+| Nursing | Moved on to a Bachelor of Nursing, writing code on the side the whole way through. |
+| Now | Turning my lifelong passion into my career: developing full time, focused on AI tooling, automation and self-hosted systems. |
 
 ## Featured work
 
